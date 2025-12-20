@@ -5,11 +5,11 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>io.github.polunde</groupId>
-  <artifactId>file-filtering</artifactId>
+  <artifactId>content-sorter</artifactId>
   <version>1.0.0-SNAPSHOT</version>
   <packaging>jar</packaging>
 
-  <name>file-filtering</name>
+  <name>content-sorter</name>
   <!-- FIXME change it to the project's website -->
   <url>http://www.example.com</url>
 

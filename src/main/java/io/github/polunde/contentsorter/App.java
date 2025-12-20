@@ -1,4 +1,4 @@
-package io.github.polunde.filefiltering;
+package io.github.polunde.contentsorter;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -13,8 +13,8 @@ import picocli.CommandLine.Spec;
 import picocli.CommandLine.Model.CommandSpec;
 
 @Command(
-    name = "ffiltering",
-    version = "File Filtering 1.0.0",
+    name = "csort",
+    version = "Content Sorter 1.0.0",
     mixinStandardHelpOptions = true,
     description = "Утилита для фильтрации содержимого файлов"
 )
@@ -26,16 +26,14 @@ public class App implements Callable<Integer>
     private CommandSpec spec;
 
     @Option(names = "-o",
-        defaultValue = ".",
         description = "Директория для сохранения результатов"
     )
-    private Path outputFiles;
+    private String outputFiles;
 
     @Option(names = "-p",
-        defaultValue = "",
         description = "Префикс"
     )
-    private String prefix;
+    private String prefix = "";
 
     @Option(names = "-a",
         description = "Режим добавления в существующий файл"
@@ -62,10 +60,28 @@ public class App implements Callable<Integer>
         description = "Файлы для обработки",
         paramLabel = "FILES"
     )
-    private List<Path> inputPaths;
+    private List<Path> inputFiles;
+
+    @Override
+    public Integer call()
+    {
+
+    }
+
+    private StatsMode getStatsMode(){
+        if (stats == null) { return StatsMode.NONE; }
+        if (stats.shortStats) { return StatsMode.SHORT; }
+        if (stats.fullStats) { return StatsMode.FULL; }
+        return StatsMode.NONE; 
+    }
 
     public static void main( String[] args )
     {
         System.out.println( "Hello World!" );
     }
+
+    public enum StatsMode {
+        NONE, SHORT, FULL
+    }
+
 }
